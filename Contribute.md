@@ -16,20 +16,21 @@ Adding a test is very simple and we encourage you to submit/change tests wheneve
 ### 2.1. How to add a test
 Lets say you want to add a new test for the class `lf::geometry::QuadO1`. Then you have to do two things:
 1. Check if the file `lib/lf/geometry/test/quad_o1_tests.cc` already exists. If not, create it and register it in `lib/lf/geometry/test/CMakeLists.txt`.
-2. Write your tests into the `quad_o1_tests.cc` file. Since you will be testing the class `lf::geometry::QuadO1` you should put your tests into a [Google Test Case/Suite](https://github.com/google/googletest/blob/master/googletest/docs/Primer.md#basic-concepts) with the name `lf.geometry.QuadO1`. I.e. your test file should look similar to this:
+2. Write your tests into the `quad_o1_tests.cc` file. Since you will be testing the class `lf::geometry::QuadO1` you should put your tests into a [Google Test Case/Suite](https://github.com/google/googletest/blob/master/googletest/docs/Primer.md#basic-concepts) with the name `QuadO1`. The tests should be defined inside the namespace `lf::geometry::test`. I.e. your test file should look similar to this:
 ```
 #include <gtest/gtest.h>
 // more includes
-
-TEST(lf.geometry.QuadO1, Jacobian) {
+namespace lf::geometry::test {
+TEST(QuadO1, Jacobian) {
   // test for QuadO1::Jacobian() here...
+}
 }
 ```
 
 Implicit in the above description are the following conventions:
-- There is one c++ source test file for each class that should be tested. If the class `x::y::Z` lies in module/namespace `x::y` then the C++ source file that contains the tests should be placed at `lib/x/y/test/z_tests.cc`.
+- There is one C++ source test file for each class that should be tested. If the class `x::y::Z` lies in module/namespace `x::y` then the C++ source file that contains the tests should be placed at `lib/x/y/test/z_tests.cc`.
 - The source file should use the lower_underscore naming convention and end with `_tests.cc`.
-- There is one [Google Test Case/Suite](https://github.com/google/googletest/blob/master/googletest/docs/Primer.md#basic-concepts) for each class that is to be tested. For the class `x::y::Z`, the test case should be named `x.y.Z`
+- There is one [Google Test Case/Suite](https://github.com/google/googletest/blob/master/googletest/docs/Primer.md#basic-concepts) for each class that is to be tested. For the class `x::y::Z`, the test case should be named `Z` and all tests should be defined in the namespace `x::y::test`.
 
 
 See the [Google Test Primer](https://github.com/google/googletest/blob/master/googletest/docs/Primer.md) for more information about writing tests.
@@ -37,7 +38,7 @@ See the [Google Test Primer](https://github.com/google/googletest/blob/master/go
 ### 2.2. Reusing testing functionality
 Since LehrFEM++ relies heavily on abstract interface classes, it is often possible to write test routines that can be used to test all/most classes that implement a given interface.
 Lets say we want to write a test routine that checks the output of the `lf::geometry::Geometry::Jacobian()` method by [numeric differentiation](https://en.wikipedia.org/wiki/Numerical_differentiation). Then the procedure is as follows:
-1. Create the file `lib/lf/geometry/test/check_jacobian.h` and declare a function that accepts any `Geometry` object and tests the jacobians in it:
+1. Create the file `lib/lf/geometry/test/check_jacobian.h` and declare a function that accepts any `Geometry` object and tests the jacobians:
 ```
 #ifndef <__include_guard_here>
 #define <__include_guard_here>
@@ -64,9 +65,10 @@ void checkJacobian(const Geometry& geometry) {
 4. Create a corresponding test for each class where we want to test the jacobian. E.g. we would could add the following test to `lib/lf/geometry/test/quad_o1.cc`:
 ```
 #include "check_jacobian.h"
-
-TEST(lf.geometry.QuadO1, Jacobian) {
+namespace lf::geometry::test {
+TEST(QuadO1, Jacobian) {
   QuadO1 geom = ...;
   checkJacobian(geom);
+}
 }
 ```
