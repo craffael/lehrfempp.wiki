@@ -1,0 +1,73 @@
+# Contribute
+You are encouraged to contribute fixes and improvements to the codebase of LehrFEM++.
+However there are a few things to consider before making a pull request:
+
+1. Follow our coding standard
+2. Include unit/integration tests if possible
+
+## 1. Style guide
+
+
+## 2. Testing
+LehrFEM++ makes extensive use of the [Google's C++ test framework](https://github.com/google/googletest).
+Adding a test is very simple and we encourage you to submit/change tests whenever you submit a pull request:
+- If you add new functionality, write new unit/integration test(s) that test this functionality.
+- If you fix a bug, write a unit/integration test that tests this bug.
+
+### 2.1. How to add a test
+Lets say you want to add a new test for the class `lf::mesh::geometry::QuadO1`. Then you have to do two things:
+1. Check if the file `lib/lf/mesh/geometry/test/quad_o1_tests.cc` already exists. If not, create it and register it in `lib/lf/mesh/geometry/test/CMakeLists.txt`.
+2. Write your tests into the `quad_o1_tests.cc` file. Since you will be testing the class `lf::mesh::geometry::QuadO1` you should put your tests into a [Google Test Case/Suite](https://github.com/google/googletest/blob/master/googletest/docs/Primer.md#basic-concepts) with the name `lf.mesh.geometry.QuadO1`. I.e. your test file should look similar to this:
+```
+#include <gtest/gtest.h>
+// more includes
+
+TEST(lf.mesh.geometry.QuadO1, Jacobian) {
+  // test for QuadO1::Jacobian() here...
+}
+```
+
+Implicit in the above description are the following conventions:
+- There is one c++ source test file for each class that should be tested. If the class `x::y::Z` lies in module/namespace `x::y` then the C++ source file that contains the tests should be placed at `lib/x/y/test/z_tests.cc`.
+- The source file should use the lower_underscore naming convention and end with `_tests.cc`.
+- There is one [Google Test Case/Suite](https://github.com/google/googletest/blob/master/googletest/docs/Primer.md#basic-concepts) for each class that is to be tested. For the class `x::y::Z`, the test case should be named `x.y.Z`
+
+
+See the [Google Test Primer](https://github.com/google/googletest/blob/master/googletest/docs/Primer.md) for more information about writing tests.
+
+### 2.2. Reusing testing functionality
+Since LehrFEM++ relies heavily on abstract interface classes, it is often possible to write test routines that can be used to test all/most classes that implement a given interface.
+Lets say we want to write a test routine that checks the output of the `lf::mesh::geometry::Geometry::Jacobian()` method by [numeric differentiation](https://en.wikipedia.org/wiki/Numerical_differentiation). Then the procedure is as follows:
+1. Create the file `lib/lf/mesh/geometry/test/check_jacobian.h` and declare a function that accepts any `Geometry` object and tests the jacobians in it:
+```
+#ifndef <__include_guard_here>
+#define <__include_guard_here>
+
+#include <gtest/gtest.h>
+#include <lf/mesh/geometry/geometry.h>
+
+namespace lf::mesh::geometry::test {
+void checkJacobian(const Geometry& geometry);
+}
+#endif
+```
+2. Because `checkJacobian()` is a normal function (and not a function template), we can define it in a separate C++ source file (which saves compilation time). We place it at `lib/lf/mesh/geometry/test/check_jacobian.cc`:
+```
+#include "check_jacobian.h"
+
+namespace lf::mesh::geometry::test {
+void checkJacobian(const Geometry& geometry) {
+  // Check implementation here with automatic differentiation.
+}
+}
+```
+3. Register `check_jacobian.h` and `check_jacobian.cc` in `lib/lf/mesh/geometry/test/CMakeLists.txt`
+4. Create a corresponding test for each class where we want to test the jacobian. E.g. we would could add the following test to `lib/lf/mesh/geometry/test/quad_o1.cc`:
+```
+#include "check_jacobian.h"
+
+TEST(lf.mesh.geometry.QuadO1, Jacobian) {
+  QuadO1 geom = ...;
+  checkJacobian(geom);
+}
+```
