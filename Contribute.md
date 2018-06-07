@@ -1,4 +1,3 @@
-# Contribute
 You are encouraged to contribute fixes and improvements to the codebase of LehrFEM++.
 However there are a few things to consider before making a pull request:
 
