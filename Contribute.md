@@ -10,7 +10,7 @@ However there are a few things to consider before making a pull request:
 
 * _Filenames_ should be all lowercase and can include underscores (_) or dashes (-).
 * _Type names_ start with a capital letter and have a capital letter for each new word, with
-  no underscores.
+  no underscores. For clarity the suffix `_t` should be appended<sup>[1](#typedefs)</sup>. 
 * The _names of variables_ (including function parameters) and data members are all
   lowercase, with underscores between words.
 * _Data members_ of classes (not structs), both static and non-static, are named like
@@ -34,7 +34,6 @@ However there are a few things to consider before making a pull request:
 
 * short variable names may be used, but then the variable has to be explained by a comment
   at the site of declaration.
-
 
 ## 2. Testing
 LehrFEM++ makes extensive use of the [Google's C++ test framework](https://github.com/google/googletest).
@@ -101,3 +100,9 @@ TEST(QuadO1, Jacobian) {
 }
 }
 ```
+
+
+
+---
+
+<a name="typedefs">1</a>: Strictly speaking, this is an extension of the Google Coding style guide.
