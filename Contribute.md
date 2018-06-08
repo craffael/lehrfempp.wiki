@@ -1,8 +1,8 @@
 You are encouraged to contribute fixes and improvements to the codebase of LehrFEM++.
 However there are a few things to consider before making a pull request:
 
-1. Follow our coding standard
-2. Include unit/integration tests if possible
+1. Follow our [coding standard](#1-style-guide)
+2. Include [unit/integration](#2-testing) tests if possible
 
 ## 1. Style guide
 
@@ -25,10 +25,10 @@ However there are a few things to consider before making a pull request:
 
 ### Conventions for commenting
 
-* Throughout use /* */ and JavaDoc style for Doxygen documentation, never use // for this
-  purpose
+* Throughout use `/** */` and JavaDoc style for Doxygen documentation, never use `//` or `/* */` for this
+  purpose.
 * Use // comments only for explaining details of variables and algorithms inside
-  functions. You may use LaTeX typesetting elements in // comments
+  functions. You may use LaTeX typesetting elements in // comments.
   
 ### Variable names
 
