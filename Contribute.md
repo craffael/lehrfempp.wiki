@@ -63,7 +63,7 @@ Implicit in the above description are the following conventions:
 
 See the [Google Test Primer](https://github.com/google/googletest/blob/master/googletest/docs/Primer.md) for more information about writing tests.
 
-### 2.2. Reusing testing functionality
+### 2.2. Reusing tests
 Since LehrFEM++ relies heavily on abstract interface classes, it is often possible to write test routines that can be used to test all/most classes that implement a given interface.
 Lets say we want to write a test routine that checks the output of the `lf::geometry::Geometry::Jacobian()` method by [numeric differentiation](https://en.wikipedia.org/wiki/Numerical_differentiation). Then the procedure is as follows:
 1. Create the file `lib/lf/geometry/test/check_jacobian.h` and declare a function that accepts any `Geometry` object and tests the jacobians:
@@ -101,6 +101,13 @@ TEST(QuadO1, Jacobian) {
 }
 ```
 
+#### 2.2.1. Test Modules
+Sometimes it makes sense to make check routines available to other modules/executables. Such routines _should be put into `test_utils`_ modules. These `test_utils` modules can then be imported by other test modules/executables.
+
+An example of this is the function `lf::mesh::test_utils::testEntityIndexing(const Mesh& mesh)` which takes a mesh and checks that the indices of the entities are all consecutive.
+Since this method works with any `Mesh` object, it doesn't make sense to put it e.g. into `lf::mesh::hybrid2d::test` since the tests in `lf::mesh::hybrid3d::test` (doesn't exist yet) probably also want to use it.
+
+The `lf::mesh::hybrid2d::test` executable can then import the `lf::mesh::test_utils` module and call the method `testEntityIndexing`.
 
 
 ---
