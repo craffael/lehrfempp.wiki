@@ -6,7 +6,7 @@ However there are a few things to consider before making a pull request:
 
 ## 1. Style guide
 
-### Naming conventions from [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html#Naming)
+### 1.1. Naming conventions from [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html#Naming)
 
 * _Filenames_ should be all lowercase and can include underscores (_) or dashes (-).
 * _Type names_ start with a capital letter and have a capital letter for each new word, with
@@ -23,17 +23,37 @@ However there are a few things to consider before making a pull request:
 * Variables declared constexpr or _const_, and whose value is fixed for the duration of the
   program, are named with a leading "k" followed by mixed case.
 
-### Conventions for commenting
+### 1.2. Conventions for commenting
 
 * Throughout use `/** */` and JavaDoc style for Doxygen documentation, never use `//` or `/* */` for this
   purpose.
 * Use // comments only for explaining details of variables and algorithms inside
   functions. You may use LaTeX typesetting elements in // comments.
   
-### Variable names
+### 1.3. Variable names
 
 * short variable names may be used, but then the variable has to be explained by a comment
   at the site of declaration.
+
+### 1.4. clang-format and clang-tidy
+LehrFEM++ relies on [clang-format](https://clang.llvm.org/docs/ClangFormat.html) and [clang-tidy](http://clang.llvm.org/extra/clang-tidy/) to make sure the codebase conforms to the styleguide described above. 
+Whenver you make a pull request or push a commit to the repository, these two tools will run on [travis-ci.org](https://travis-ci.org/craffael/lehrfempp) and you will get error messages (by email) if they fail. Feature branches and Pull Requests are not merged into master before they build successfully!
+
+#### clang-format
+When clang-format fails on travis, the build output on [travis-ci](https://travis-ci.org/craffael/lehrfempp) will show you how you should format your files. In principle you can then make the appropriate changes and push another commit. However, it's much easier if you let `clang-format` make these changes for you:
+- Make sure you have a recent version of `clang-format` on your computer (e.g. `clang-format-5.0` or `clang-format-6.0`.
+- To reformat a single file run `clang-format -i <path to file>`
+- To check if all your files have been formatted correctly, run the bash script `run_clang_format.sh` in the root folder of this repository (on linux). This will apply the style that is specified in the file `.clang-format`.
+
+There exist integrations for many popular editors that apply clang-format for instance whenever you save a file. This is a huge help since you don't have to think about formatting at all anymore :)
+
+#### clang-tidy
+clang-tidy is a lint-tool that points out common programming mistakes. When it fails on [travis-ci](https://travis-ci.org/craffael/lehrfempp) you will also see a list of errors that must be corrected.
+You can either correct these mistakes based on the output at travis-ci or run clang-tidy locally on your machine before every commit (recommended):
+- Make sure you have a recent version of `clang-tidy` on your computer (e.g. `clang-tidy-5.0` or `clang-tidy-6.0`)
+- change into a CMake build directory and make sure that the CMake variable `CMAKE_EXPORT_COMPILE_COMMANDS` is set: `cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=On .`. This will create the file `compile_commands.json`.
+- To run clang-tidy over the whole repository, execute the bash script `run_clang_tidy.sh` _from the cmake build folder_ (linux only).
+- Correct the errors that clang-tidy complains about. Note that clang-tidy can fix some problems automatically, see the `-fix` command line option.
 
 ## 2. Testing
 LehrFEM++ makes extensive use of the [Google's C++ test framework](https://github.com/google/googletest).
