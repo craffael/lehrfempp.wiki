@@ -81,7 +81,7 @@ Implicit in the above description are the following conventions:
 - There is one [Google Test Case/Suite](https://github.com/google/googletest/blob/master/googletest/docs/Primer.md#basic-concepts) for each class that is to be tested. For the class `x::y::Z`, the test case should be named `Z` and all tests should be defined in the namespace `x::y::test`.
 
 
-See the [Google Test Primer](https://github.com/google/googletest/blob/master/googletest/docs/Primer.md) for more information about writing tests.
+See the [Google Test Primer](https://github.com/google/googletest/blob/master/googletest/docs/primer.md) for more information about writing tests.
 
 ### 2.2. Reusing tests
 Since LehrFEM++ relies heavily on abstract interface classes, it is often possible to write test routines that can be used to test all/most classes that implement a given interface.
