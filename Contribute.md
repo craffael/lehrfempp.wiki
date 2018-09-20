@@ -110,7 +110,7 @@ void checkJacobian(const Geometry& geometry) {
 }
 ```
 3. Register `check_jacobian.h` and `check_jacobian.cc` in `lib/lf/geometry/test/CMakeLists.txt`
-4. Create a corresponding test for each class where we want to test the jacobian. E.g. we would could add the following test to `lib/lf/geometry/test/quad_o1.cc`:
+4. Create a corresponding test for each class where we want to test the jacobian. E.g. we would add the following test to `lib/lf/geometry/test/quad_o1.cc`:
 ```
 #include "check_jacobian.h"
 namespace lf::geometry::test {
