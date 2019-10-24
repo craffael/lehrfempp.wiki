@@ -41,17 +41,18 @@ Whenver you make a pull request or push a commit to the repository, these two to
 
 #### clang-format
 When clang-format fails on travis, the build output on [travis-ci](https://travis-ci.org/craffael/lehrfempp) will show you how you should format your files. In principle you can then make the appropriate changes and push another commit. However, it's much easier if you let `clang-format` make these changes for you:
-- Make sure you have a recent version of `clang-format` on your computer (e.g. `clang-format-5.0` or `clang-format-6.0`.
+- Make sure you have a recent version of `clang-format` on your computer, the Continuous Integration pipeline uses `clang-format-8`. For best results you use the same version.
 - To reformat a single file run `clang-format -i <path to file>`
-- To check if all your files have been formatted correctly, run the bash script `run_clang_format.sh` in the root folder of this repository (on linux). This will apply the style that is specified in the file `.clang-format`.
+- To check if all your files have been formatted correctly, run the bash script `run_clang_format.sh` from the root folder of this repository (on linux). This will apply the style that is specified in the file `.clang-format`.
 
 There exist integrations for many popular editors that apply clang-format for instance whenever you save a file. This is a huge help since you don't have to think about formatting at all anymore :)
 
 #### clang-tidy
 clang-tidy is a lint-tool that points out common programming mistakes. When it fails on [travis-ci](https://travis-ci.org/craffael/lehrfempp) you will also see a list of errors that must be corrected.
 You can either correct these mistakes based on the output at travis-ci or run clang-tidy locally on your machine before every commit (recommended):
-- Make sure you have a recent version of `clang-tidy` on your computer (e.g. `clang-tidy-5.0` or `clang-tidy-6.0`)
+- Make sure you have a recent version of `clang-tidy` on your computer. The continuous integration pipeline uses `clang-tidy-8`, it's strongly suggested to install the same version on your machine so that you get the same error messages.
 - change into a CMake build directory and make sure that the CMake variable `CMAKE_EXPORT_COMPILE_COMMANDS` is set: `cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=On .`. This will create the file `compile_commands.json`.
+- To run clang-tidy only over one specific source file (header files don't work because they cannot be compiled), run `clang-tidy-8 -p . <path to source file>` from the cmake build folder.
 - To run clang-tidy over the whole repository, execute the bash script `run_clang_tidy.sh` _from the cmake build folder_ (linux only).
 - Correct the errors that clang-tidy complains about. Note that clang-tidy can fix some problems automatically, see the `-fix` command line option.
 
