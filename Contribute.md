@@ -37,10 +37,10 @@ However there are a few things to consider before making a pull request:
 
 ### 1.4. clang-format and clang-tidy
 LehrFEM++ relies on [clang-format](https://clang.llvm.org/docs/ClangFormat.html) and [clang-tidy](http://clang.llvm.org/extra/clang-tidy/) to make sure the codebase conforms to the styleguide described above. 
-Whenver you make a pull request or push a commit to the repository, these two tools will run on [travis-ci.org](https://travis-ci.org/craffael/lehrfempp) and you will get error messages (by email) if they fail. Feature branches and Pull Requests are not merged into master before they build successfully!
+Whenver you make a pull request or push a commit to the repository, these two tools will run on [travis-ci.com](https://travis-ci.com/github/craffael/lehrfempp) and you will get error messages (by email) if they fail. Feature branches and Pull Requests are not merged into master before they build successfully!
 
 #### clang-format
-When clang-format fails on travis, the build output on [travis-ci](https://travis-ci.org/craffael/lehrfempp) will show you how you should format your files. In principle you can then make the appropriate changes and push another commit. However, it's much easier if you let `clang-format` make these changes for you:
+When clang-format fails on travis, the build output on [travis-ci](https://travis-ci.com/github/craffael/lehrfempp) will show you how you should format your files. In principle you can then make the appropriate changes and push another commit. However, it's much easier if you let `clang-format` make these changes for you:
 - Make sure you have a recent version of `clang-format` on your computer, the Continuous Integration pipeline uses `clang-format-8`. For best results you use the same version.
 - To reformat a single file run `clang-format -i <path to file>`
 - To check if all your files have been formatted correctly, run the bash script `run_clang_format.sh` from the root folder of this repository (on linux). This will apply the style that is specified in the file `.clang-format`.
@@ -48,7 +48,7 @@ When clang-format fails on travis, the build output on [travis-ci](https://travi
 There exist integrations for many popular editors that apply clang-format for instance whenever you save a file. This is a huge help since you don't have to think about formatting at all anymore :)
 
 #### clang-tidy
-clang-tidy is a lint-tool that points out common programming mistakes. When it fails on [travis-ci](https://travis-ci.org/craffael/lehrfempp) you will also see a list of errors that must be corrected.
+clang-tidy is a lint-tool that points out common programming mistakes. When it fails on [travis-ci](https://travis-ci.com/github/craffael/lehrfempp) you will also see a list of errors that must be corrected.
 You can either correct these mistakes based on the output at travis-ci or run clang-tidy locally on your machine before every commit (recommended):
 - Make sure you have a recent version of `clang-tidy` on your computer. The continuous integration pipeline uses `clang-tidy-8`, it's strongly suggested to install the same version on your machine so that you get the same error messages.
 - change into a CMake build directory and make sure that the CMake variable `CMAKE_EXPORT_COMPILE_COMMANDS` is set: `cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=On .`. This will create the file `compile_commands.json`.
