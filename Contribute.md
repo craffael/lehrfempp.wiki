@@ -139,6 +139,10 @@ The general rule is as follows:
     - You have read and understood the [corresponding section of the LehrFEM++ manual](https://craffael.github.io/lehrfempp/loggers.html)
     - You log only at level Trace or Debug (higher log levels only if every possible user should know about this)
     - You use the macro [SPDLOG_LOGGER_TRACE or SPDLOG_LOGGER_DEBUG](https://github.com/gabime/spdlog/wiki/0.-FAQ#how-to-remove-all-debug-statements-at-compile-time-) for the logging. These statements are then removed during Release mode compilation.
+    - If you need to create a new logger:
+        - If it is for a free function, create it in the same namespace as the free function.
+        - If it is for a member function, add a public static member name `logger` to the class.
+        - In both cases, initialize the logger with a call to `lf::base::InitLogger("<fully qualified name of the logger here>")`.
 
 ---
 
