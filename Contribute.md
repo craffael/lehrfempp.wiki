@@ -131,6 +131,15 @@ Since this method works with any `Mesh` object, it doesn't make sense to put it 
 The `lf::mesh::hybrid2d::test` executable can then import the `lf::mesh::test_utils` module and call the method `testEntityIndexing`.
 
 
+## 3. Logging / Debug output
+Sometimes it is necessary to include code in LehrFEM++ that prints information to the console for debugging purposes.
+The general rule is as follows:
+1) Usually you remove this code again before you make the PR.
+2) If you think that the code will also be useful for other users, you can either move it into a `PrintInfo()` method or write it to a logger. In this case please make sure that:
+    - You have read and understood the [corresponding section of the LehrFEM++ manual](https://craffael.github.io/lehrfempp/loggers.html)
+    - You log only at level Trace or Debug (higher log levels only if every possible user should know about this)
+    - You use the macro [SPDLOG_LOGGER_TRACE or SPDLOG_LOGGER_DEBUG](https://github.com/gabime/spdlog/wiki/0.-FAQ#how-to-remove-all-debug-statements-at-compile-time-) for the logging. These statements are then removed during Release mode compilation.
+
 ---
 
 <a name="typedefs">1</a>: Strictly speaking, this is an extension of the Google Coding style guide.
