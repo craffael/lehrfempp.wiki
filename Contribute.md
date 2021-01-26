@@ -41,7 +41,7 @@ Whenver you make a pull request or push a commit to the repository, these two to
 
 #### clang-format
 When clang-format fails during continuous integration, the build output on [github actions](https://github.com/craffael/lehrfempp/actions) will show you how you should format your files. In principle you can then make the appropriate changes and push another commit. However, it's much easier if you let `clang-format` make these changes for you:
-- Make sure you have a recent version of `clang-format` on your computer, the Continuous Integration pipeline uses `clang-format-8`. For best results you use the same version.
+- Make sure you have a recent version of `clang-format` on your computer, the Continuous Integration pipeline uses `clang-format-10`. For best results you use the same version.
 - To reformat a single file run `clang-format -i <path to file>`
 - To check if all your files have been formatted correctly, run the bash script `run_clang_format.sh` from the root folder of this repository (on linux). This will apply the style that is specified in the file `.clang-format`.
 
@@ -50,7 +50,7 @@ There exist integrations for many popular editors that apply clang-format for in
 #### clang-tidy
 clang-tidy is a lint-tool that points out common programming mistakes. When it fails on [github actions](https://github.com/craffael/lehrfempp/actions) you will also see a list of errors that must be corrected.
 You can either correct these mistakes based on the output of the github action jobs or run clang-tidy locally on your machine before every commit (recommended):
-- Make sure you have a recent version of `clang-tidy` on your computer. The continuous integration pipeline uses `clang-tidy-8`, it's strongly suggested to install the same version on your machine so that you get the same error messages.
+- Make sure you have a recent version of `clang-tidy` on your computer. The continuous integration pipeline uses `clang-tidy-10`, it's strongly suggested to install the same version on your machine so that you get the same error messages.
 - change into a CMake build directory and make sure that the CMake variable `CMAKE_EXPORT_COMPILE_COMMANDS` is set: `cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=On .`. This will create the file `compile_commands.json`.
 - To run clang-tidy only over one specific source file (header files don't work because they cannot be compiled), run `clang-tidy-8 -p . <path to source file>` from the cmake build folder.
 - To run clang-tidy over the whole repository, execute the bash script `run_clang_tidy.sh` _from the cmake build folder_ (linux only).
